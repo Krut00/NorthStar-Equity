@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Northstar Equity | Company Analyzer</title>
+    <meta
+      name="description"
+      content="Premium company analyzer for screening investment potential using live financial signals."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <div class="brand-wrap">
+          <div class="logo-mark"><span></span><span></span><span></span></div>
+          <div>
+            <div class="brand-name">Northstar Equity</div>
+            <div class="brand-tag">Investor Intelligence</div>
+          </div>
+        </div>
+
+        <nav class="main-nav">
+          <a href="#overview">Overview</a>
+          <a href="#signals">Signals</a>
+          <a href="#analysis">Analysis</a>
+          <a href="#disclaimer">Disclaimer</a>
+        </nav>
+
+        <div class="header-meta"><span class="pulse-dot"></span> Market intelligence / 01</div>
+      </header>
+
+      <main class="main-content">
+        <section class="hero" id="overview">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> Financial screening intelligence</div>
+            <h1>Find the signal<br /><em>inside the noise.</em></h1>
+            <p>
+              A live, first-pass research lens for turning reported fundamentals into a clear point of view.
+            </p>
+
+            <div class="search-panel">
+              <label for="companySearch">Start with a listed company</label>
+              <div class="search-row autocomplete" role="combobox" aria-haspopup="listbox" aria-owns="companySuggestions" aria-expanded="false">
+                <input
+                  id="companySearch"
+                  type="text"
+                  value="Tata Motors"
+                  aria-label="company search"
+                  placeholder="Type any company listed on Screener"
+                  autocomplete="off"
+                  role="textbox"
+                  aria-autocomplete="list"
+                  aria-controls="companySuggestions"
+                  aria-expanded="false"
+                />
+                <button id="searchButton"><span>Analyze live</span><span class="button-arrow">↗</span></button>
+                <ul class="suggestions" id="companySuggestions" role="listbox" hidden></ul>
+              </div>
+              <div class="chip-row">
+                <button class="chip active" data-symbol="TMCV">Tata Motors</button>
+                <button class="chip" data-symbol="RELIANCE">Reliance</button>
+                <button class="chip" data-symbol="INFY">Infosys</button>
+                <button class="chip" data-symbol="HDFCBANK">HDFC Bank</button>
+              </div>
+              <p class="live-status" id="liveStatus">Live Screener data will load when you analyze a company.</p>
+            </div>
+
+            <div class="ai-summary panel-summary" id="aiSummary">
+              <span class="panel-kicker">AI-style insight</span>
+              <p>
+                Tata Motors shows improving operating leverage, positive cash generation,
+                and a strong growth profile, though cyclical demand and leverage require ongoing monitoring.
+              </p>
+            </div>
+          </div>
+
+          <div class="hero-visual" aria-label="Investment score visualization">
+            <div class="orbit orbit-one"></div>
+            <div class="orbit orbit-two"></div>
+            <div class="visual-caption">NORTHSTAR<br /><span>SCREENING ENGINE</span></div>
+            <div class="floating-card token-card">
+              <span class="card-label">Investment signal</span>
+              <div class="score-wrap">
+                <div class="gauge" data-score="78">
+                  <div class="gauge-inner">
+                    <strong>78</strong>
+                    <span>/100</span>
+                  </div>
+                </div>
+                <div class="gauge-meta">
+                  <div class="signal positive">Positive bias</div>
+                    <small>Live screening verdict</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="floating-card metric-card metric-top">
+              <span class="mini-label">Revenue CAGR</span>
+              <strong id="heroRevenue">24.6%</strong>
+              <small>Strong traction</small>
+            </div>
+
+            <div class="floating-card metric-card metric-mid">
+              <span class="mini-label">Free cash flow</span>
+              <strong id="heroCashFlow">₹12.8B</strong>
+              <small>Healthy liquidity</small>
+            </div>
+
+            <div class="floating-card metric-card metric-low">
+              <span class="mini-label">Debt / Equity</span>
+              <strong id="heroDebt">0.62</strong>
+              <small>Moderate leverage</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="stat-grid" id="signals">
+          <article class="stat-card accent-green">
+            <span id="metricRevenueLabel">Revenue Growth</span>
+            <strong id="metricRevenue">24.6%</strong>
+            <small>Latest reported year</small>
+          </article>
+          <article class="stat-card accent-blue">
+            <span id="metricMarginLabel">Operating Margin</span>
+            <strong id="metricMargin">18.4%</strong>
+            <small>Operating efficiency</small>
+          </article>
+          <article class="stat-card accent-amber">
+            <span>ROE</span>
+            <strong id="metricRoe">16.1%</strong>
+            <small>Capital efficiency</small>
+          </article>
+          <article class="stat-card accent-red">
+            <span id="metricDebtLabel">Debt</span>
+            <strong id="metricDebt">₹8.4B</strong>
+            <small>Reported borrowings</small>
+          </article>
+        </section>
+
+        <section class="dashboard-grid" id="analysis">
+          <article class="panel company-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-kicker">01 / Company snapshot</p>
+                <h2 id="companyName">Tata Motors</h2>
+              </div>
+              <span class="status-pill bullish">Potentially attractive</span>
+            </div>
+
+            <div class="quick-facts">
+              <div>
+                <span>Sector</span>
+                <strong id="companySector">Automotive</strong>
+              </div>
+              <div>
+                <span>Market cap</span>
+                 <strong id="marketCap">See Screener</strong>
+              </div>
+              <div>
+                <span>Current price</span>
+                 <strong id="currentPrice">See Screener</strong>
+              </div>
+              <div>
+                <span>Updated</span>
+                 <strong id="updatedAt">Not loaded</strong>
+              </div>
+            </div>
+
+            <div class="insight-box">
+              <p class="insight-title">First-pass assessment <span>↗</span></p>
+              <p id="assessmentText">
+                The company shows improving operating leverage, healthy cash generation,
+                and a consistent revenue trend. However, margin volatility and cyclical
+                demand exposure still require careful monitoring.
+              </p>
+            </div>
+          </article>
+
+          <article class="panel risk-panel">
+            <div class="panel-header compact-header">
+              <div>
+                <p class="panel-kicker">02 / Risk lens</p>
+                <h3>Signal balance</h3>
+              </div>
+            </div>
+
+            <div class="score-list">
+              <div class="score-row">
+                <label>Growth quality</label>
+                <div class="bar"><span style="width: 86%"></span></div>
+                <strong>86</strong>
+              </div>
+              <div class="score-row">
+                <label>Profitability</label>
+                <div class="bar"><span style="width: 77%"></span></div>
+                <strong>77</strong>
+              </div>
+              <div class="score-row">
+                <label>Cash flows</label>
+                <div class="bar"><span style="width: 82%"></span></div>
+                <strong>82</strong>
+              </div>
+              <div class="score-row">
+                <label>Balance sheet health</label>
+                <div class="bar"><span style="width: 64%"></span></div>
+                <strong>64</strong>
+              </div>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel benchmark-panel" id="benchmark">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Sector benchmark</p>
+              <h3>Where the company stands vs. live peers</h3>
+            </div>
+            <span class="status-pill watch" id="benchmarkStanding">Awaiting data</span>
+          </div>
+          <p class="benchmark-source" id="benchmarkSource">
+            Benchmark source will appear after a company is analyzed.
+          </p>
+          <table class="benchmark-table">
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Company</th>
+                <th>Sector average</th>
+                <th>Standing</th>
+              </tr>
+            </thead>
+            <tbody id="benchmarkTableBody"></tbody>
+          </table>
+        </section>
+
+        <section class="insight-grid">
+          <article class="panel recommendation-panel green-panel">
+            <div class="panel-header compact-header">
+              <div>
+                <p class="panel-kicker">03 / Reasons to consider</p>
+                <h3>What is working</h3>
+              </div>
+            </div>
+
+            <ul class="bullet-list" id="reasonsList">
+              <li>Revenue growth remains structurally strong and consistent.</li>
+              <li>Free cash flow generation is positive and improving.</li>
+              <li>Operating margins are showing better efficiency.</li>
+              <li>Demand profile supports a long-term scale-up story.</li>
+            </ul>
+          </article>
+
+          <article class="panel recommendation-panel red-panel">
+            <div class="panel-header compact-header">
+              <div>
+                <p class="panel-kicker">04 / Reasons to pause</p>
+                <h3>What to watch</h3>
+              </div>
+            </div>
+
+            <ul class="bullet-list" id="warningsList">
+              <li>Automotive demand remains cyclical and can be volatile.</li>
+              <li>Debt levels need monitoring during downturns.</li>
+              <li>Margin gains may compress under commodity pressure.</li>
+              <li>Valuation should be checked against earnings quality.</li>
+            </ul>
+          </article>
+        </section>
+
+        <section class="chart-section panel" id="momentum">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Trend overview</p>
+              <h3>Financial momentum <span class="chart-live-label">LIVE SIGNAL MAP</span></h3>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <div class="chart-card">
+              <div class="chart-labels">
+                <span>Revenue</span>
+                <span class="trend-up" id="revenueTrend">Live history</span>
+              </div>
+              <p class="chart-explainer">Sales reported by Screener, in ₹ crore. Bars compare annual values.</p>
+              <div class="chart-axis-note"><span>Y axis: ₹ crore</span><span>X axis: reported year</span></div>
+              <div class="bars revenue-bars" id="revenueChart" aria-label="Revenue trend chart. Y axis shows rupees in crore. X axis shows reported years."></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-labels">
+                <span>EBITDA</span>
+                <span class="trend-up" id="profitTrend">Live history</span>
+              </div>
+              <p class="chart-explainer">Operating profit, in ₹ crore. Higher bars mean stronger operating earnings.</p>
+              <div class="chart-axis-note"><span>Y axis: ₹ crore</span><span>X axis: reported year</span></div>
+              <div class="bars ebitda-bars" id="profitChart" aria-label="Operating profit trend chart. Y axis shows rupees in crore. X axis shows reported years."></div>
+            </div>
+
+            <div class="chart-card">
+              <div class="chart-labels">
+                <span>Cash flow</span>
+                <span class="trend-up" id="cashTrend">Live history</span>
+              </div>
+              <p class="chart-explainer">Operating cash flow, in ₹ crore. Bars below zero indicate cash outflow.</p>
+              <div class="chart-axis-note"><span>Y axis: ₹ crore</span><span>X axis: reported year</span></div>
+              <div class="bars cash-bars" id="cashChart" aria-label="Operating cash flow trend chart. Y axis shows rupees in crore. X axis shows reported years."></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="data-table panel">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Key metrics</p>
+              <h3>Financial snapshot</h3>
+            </div>
+          </div>
+
+          <table>
+            <thead>
+              <tr>
+                <th>Metric</th>
+                <th>Value</th>
+                <th>Interpretation</th>
+              </tr>
+            </thead>
+            <tbody id="metricsTableBody">
+              <tr>
+                <td>Revenue growth</td>
+                <td>24.6%</td>
+                <td>Strong</td>
+              </tr>
+              <tr>
+                <td>EBITDA margin</td>
+                <td>18.4%</td>
+                <td>Healthy</td>
+              </tr>
+              <tr>
+                <td>ROE</td>
+                <td>16.1%</td>
+                <td>Efficient</td>
+              </tr>
+              <tr>
+                <td>Debt / Equity</td>
+                <td>0.62</td>
+                <td>Manageable</td>
+              </tr>
+              <tr>
+                <td>Free cash flow</td>
+                <td>₹12.8B</td>
+                <td>Positive</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="working-capital-panel panel" id="workingCapital">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Working-capital cycle</p>
+              <h3>How quickly cash moves through the business</h3>
+            </div>
+            <span class="status-pill watch" id="cccStatus">Live Screener data</span>
+          </div>
+          <div class="cycle-grid">
+            <div><span>Debtor days</span><strong id="debtorDays">N/A</strong><small>Time to collect from customers</small></div>
+            <div><span>Inventory days</span><strong id="inventoryDays">N/A</strong><small>Time inventory remains unsold</small></div>
+            <div><span>Days payable</span><strong id="payableDays">N/A</strong><small>Time taken to pay suppliers</small></div>
+            <div class="cycle-highlight"><span>Cash conversion cycle</span><strong id="cashConversionCycle">N/A</strong><small>Debtor + inventory − payable</small></div>
+          </div>
+          <p class="benchmark-source" id="cccNote">These measures may not apply to banks, insurers, and other financial companies.</p>
+        </section>
+
+        <section class="conclusion-panel panel" id="conclusion">
+          <div class="panel-header">
+            <div>
+              <p class="panel-kicker">Final screen / Academic view</p>
+              <h3>So, what does the evidence say?</h3>
+            </div>
+            <span class="status-pill watch" id="recommendationPill">Awaiting live data</span>
+          </div>
+          <div class="conclusion-grid">
+            <div>
+              <p class="conclusion-label">Recommendation</p>
+              <h4 id="recommendationText">Load a company to generate a conclusion.</h4>
+              <p class="conclusion-copy" id="insightText">This conclusion is a first-level screen based on reported fundamentals. It is not investment advice.</p>
+            </div>
+            <div>
+              <p class="conclusion-label positive-label">Reasons to consider</p>
+              <ul class="bullet-list compact-list" id="prosList"></ul>
+            </div>
+            <div>
+              <p class="conclusion-label negative-label">Cons / reasons to avoid</p>
+              <ul class="bullet-list compact-list" id="consList"></ul>
+            </div>
+            <div class="peer-ideas-block">
+              <p class="conclusion-label">Similar-sector research shortlist</p>
+              <p class="conclusion-copy">Live peers with the strongest first-level scores. Research candidates, not buy recommendations.</p>
+              <ul class="peer-ideas" id="peerIdeasList"></ul>
+            </div>
+          </div>
+          <div class="score-methodology">
+            <p class="conclusion-label">How the score is calculated</p>
+            <p class="conclusion-copy">The 0–100 score is a weighted first-level screen, not a prediction. Each component is normalized to 0–100 from the latest reported Screener fundamentals.</p>
+            <div class="methodology-grid" id="scoreBreakdown"></div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer" id="disclaimer">
+        <div class="footer-line"></div>
+        <p>
+          Disclaimer: This website is an academic project and should not be used to make
+          investment decisions. It is designed for educational analysis and research only.
+        </p>
+      </footer>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
